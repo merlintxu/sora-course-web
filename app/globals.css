@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* UNREALITY-ish: stark, generous spacing, big type, subtle lines */
+:root{
+  --bg: 255 255 255;
+  --fg: 14 14 14;
+  --muted: 90 90 90;
+  --line: 226 226 226;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: 10 10 10;
+    --fg: 245 245 245;
+    --muted: 170 170 170;
+    --line: 60 60 60;
+  }
+}
+
+html, body { height: 100%; }
+body{
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+}
+
+/* Typography for longform course */
+.prose-unreality h1, .prose-unreality h2, .prose-unreality h3{
+  letter-spacing: -0.02em;
+}
+.prose-unreality h1{ font-size: 2.25rem; line-height: 1.1; font-weight: 700; }
+.prose-unreality h2{ font-size: 1.5rem; line-height: 1.2; font-weight: 700; margin-top: 2.25rem; }
+.prose-unreality h3{ font-size: 1.2rem; line-height: 1.25; font-weight: 700; margin-top: 1.75rem; }
+.prose-unreality p{ margin-top: 1rem; line-height: 1.65; color: rgb(var(--fg)); }
+.prose-unreality a{ text-decoration: underline; text-underline-offset: 3px; }
+.prose-unreality code{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace; font-size: 0.9em; }
+.prose-unreality pre{
+  border: 1px solid rgb(var(--line));
+  border-radius: 1rem;
+  padding: 1rem;
+  overflow: auto;
+}
+.prose-unreality table{
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+}
+.prose-unreality th, .prose-unreality td{
+  border: 1px solid rgb(var(--line));
+  padding: 0.6rem 0.7rem;
+  vertical-align: top;
+}
+.prose-unreality blockquote{
+  border-left: 3px solid rgb(var(--line));
+  padding-left: 1rem;
+  margin-top: 1.25rem;
+  color: rgb(var(--muted));
+}
